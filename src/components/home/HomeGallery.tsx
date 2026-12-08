@@ -21,6 +21,7 @@ import {
   homeGallerySidebar as defaultHomeGallerySidebar,
   type GalleryEvent,
 } from "./content";
+import { reveal } from "./reveal";
 import { pageContainerClass, pageGutterClass } from "./section-layout";
 
 const galleryFeatures = [
@@ -77,7 +78,7 @@ const galleryStats = [
 
 function FeaturedEventCard({ event }: { event: GalleryEvent }) {
   return (
-    <article className="overflow-hidden rounded-[22px] border border-[#ebe5db] bg-white shadow-[0_10px_32px_rgba(15,23,42,0.08)]">
+    <article className="motion-card overflow-hidden rounded-[22px] border border-[#ebe5db] bg-white shadow-[0_10px_32px_rgba(15,23,42,0.08)]">
       <div className="relative h-[260px] sm:h-[300px]">
         <Image
           src={event.photos[0]}
@@ -136,7 +137,7 @@ function FeaturedEventCard({ event }: { event: GalleryEvent }) {
 
 function SidebarEventCard({ event }: { event: GalleryEvent }) {
   return (
-    <article className="flex gap-3.5 rounded-[16px] border border-[#ebe5db] bg-white p-3 shadow-[0_4px_18px_rgba(0,0,0,0.04)] sm:gap-4 sm:p-3.5">
+    <article className="motion-card flex gap-3.5 rounded-[16px] border border-[#ebe5db] bg-white p-3 shadow-[0_4px_18px_rgba(0,0,0,0.04)] sm:gap-4 sm:p-3.5">
       <div className="relative h-[72px] w-[88px] shrink-0 overflow-hidden rounded-xl sm:h-[78px] sm:w-[96px]">
         <Image
           src={event.photos[0]}
@@ -204,7 +205,7 @@ export default function HomeGallery({
     <section id="gallery" className={`bg-[#fdfbf7] pb-14 pt-10 sm:pb-20 sm:pt-14 ${pageGutterClass}`}>
       <div className={pageContainerClass}>
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.45fr)_minmax(0,0.95fr)] lg:gap-8 xl:gap-10">
-          <div className="max-w-[400px]">
+          <div className="max-w-[400px]" {...reveal()}>
             <p className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-[#1b4d3e]">
               <span className="h-2 w-2 rounded-full bg-[#f39c12]" />
               Gallery
@@ -241,7 +242,7 @@ export default function HomeGallery({
             </ul>
           </div>
 
-          <div>
+          <div {...reveal(1)}>
             {featuredEvent ? <FeaturedEventCard key={featuredEvent.title} event={featuredEvent} /> : null}
 
             <div className="mt-5 flex items-center justify-center gap-4">
@@ -282,7 +283,7 @@ export default function HomeGallery({
             </div>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4" {...reveal(2)}>
             <div className="hidden lg:flex lg:flex-col lg:gap-4">
               {homeGallerySidebar.map((event) => (
                 <SidebarEventCard key={event.title} event={event} />
@@ -299,7 +300,7 @@ export default function HomeGallery({
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {galleryStats.map((stat) => {
+          {galleryStats.map((stat, index) => {
             const Icon = stat.icon;
             const toneStyles = {
               teal: {
@@ -327,7 +328,8 @@ export default function HomeGallery({
             return (
               <div
                 key={stat.label}
-                className="rounded-[18px] border border-[#ebe5db] bg-white px-4 py-4 shadow-[0_4px_18px_rgba(0,0,0,0.04)] sm:px-6 sm:py-5"
+                className="motion-card rounded-[18px] border border-[#ebe5db] bg-white px-4 py-4 shadow-[0_4px_18px_rgba(0,0,0,0.04)] sm:px-6 sm:py-5"
+                {...reveal(index)}
               >
                 <span
                   className={`inline-flex h-11 w-11 items-center justify-center rounded-full ${toneStyles.iconBg} ${toneStyles.iconColor}`}

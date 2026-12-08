@@ -1,19 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
   Briefcase,
   Compass,
+  Images,
   Leaf,
   type LucideIcon,
   User,
 } from "lucide-react";
+import { useCallback, useState } from "react";
 
 import type { StudentOutcome } from "@/lib/content/types";
 import { staticStudentOutcomes } from "@/lib/content/static-outcomes";
 
+import PhotoLightbox from "./PhotoLightbox";
+import { reveal } from "./reveal";
 import { pageContainerClass, pageGutterClass } from "./section-layout";
 
 const topTags = [
@@ -56,39 +61,88 @@ const badgeToneClass = {
   green: "border-[#84d5ca] bg-[#def4ef] text-[#176a64]",
 } as const;
 
-function OutcomeCard({ outcome }: { outcome: StudentOutcome }) {
+function OutcomeCard({ outcome, index }: { outcome: StudentOutcome; index: number }) {
   const tone = outcome.badge_tone ?? "teal";
+  const [isViewerOpen, setIsViewerOpen] = useState(false);
+  const closeViewer = useCallback(() => setIsViewerOpen(false), []);
+  const screenshots = (outcome.screenshots ?? []).filter((shot) => shot.url);
+  const hasScreenshots = screenshots.length > 0;
 
   return (
-    <article
-      className={`rounded-[28px] border border-[#e8e2d8] bg-white p-4 shadow-[0_10px_28px_rgba(24,36,52,0.07)] sm:p-5 ${
-        outcome.is_featured ? "lg:col-span-2" : ""
-      }`}
-    >
-      <span
-        className={`inline-flex rounded-full border px-3 py-0.5 text-[11px] font-bold uppercase ${badgeToneClass[tone]}`}
+    <>
+      <article
+        className={`relative rounded-[28px] border border-[#e8e2d8] bg-white p-4 shadow-[0_10px_28px_rgba(24,36,52,0.07)] sm:p-5 ${
+          outcome.is_featured ? "lg:col-span-2" : ""
+        } ${
+          hasScreenshots
+            ? "group transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(24,36,52,0.12)]"
+            : ""
+        }`}
+        {...reveal(index)}
       >
-        {outcome.badge_label}
-      </span>
-      <h3 className="mt-3 text-[20px] font-bold text-[#152a42] sm:text-[22px]">{outcome.title}</h3>
-      <p className="mt-1 text-[15px] font-medium text-[#637488]">{outcome.subtitle}</p>
-      <p className="mt-2 text-[16px] leading-[1.6] text-[#607085]">{outcome.description}</p>
-      <p className="mt-3 text-[14px] text-[#7b8794]">Built by</p>
-      <p className="text-[16px] font-semibold text-[#1d3049]">{outcome.student_name}</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {outcome.tools.map((tool) => (
-          <MiniChip key={tool} label={tool} />
-        ))}
-      </div>
-      {outcome.image_url ? (
-        <div
-          className="mt-4 h-[150px] rounded-xl bg-cover bg-center"
-          style={{ backgroundImage: `url(${outcome.image_url})` }}
+        <span
+          className={`inline-flex rounded-full border px-3 py-0.5 text-[11px] font-bold uppercase ${badgeToneClass[tone]}`}
+        >
+          {outcome.badge_label}
+        </span>
+        <h3 className="mt-3 text-[20px] font-bold text-[#152a42] sm:text-[22px]">{outcome.title}</h3>
+        <p className="mt-1 text-[15px] font-medium text-[#637488]">{outcome.subtitle}</p>
+        <p className="mt-2 text-[16px] leading-[1.6] text-[#607085]">{outcome.description}</p>
+        <p className="mt-3 text-[14px] text-[#7b8794]">Built by</p>
+        <p className="text-[16px] font-semibold text-[#1d3049]">{outcome.student_name}</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {outcome.tools.map((tool) => (
+            <MiniChip key={tool} label={tool} />
+          ))}
+        </div>
+        {hasScreenshots ? (
+          <div
+            className={`relative mt-4 overflow-hidden rounded-xl border border-[#ebe5db] bg-[#eef1ee] ${
+              outcome.is_featured ? "h-[200px] sm:h-[260px] lg:h-[320px]" : "h-[190px] sm:h-[220px]"
+            }`}
+          >
+            <Image
+              src={screenshots[0].url}
+              alt={screenshots[0].alt ?? `${outcome.title} screenshot`}
+              fill
+              unoptimized
+              className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+              style={outcome.preview_position ? { objectPosition: outcome.preview_position } : undefined}
+              sizes={outcome.is_featured ? "(min-width: 1024px) 1200px, 100vw" : "(min-width: 1024px) 600px, 100vw"}
+            />
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0f1a28]/75 px-3 py-1.5 text-[13px] font-semibold text-white backdrop-blur-sm">
+              <Images className="h-4 w-4" strokeWidth={2.1} />
+              View {screenshots.length} {screenshots.length === 1 ? "screenshot" : "screenshots"}
+            </span>
+          </div>
+        ) : outcome.image_url ? (
+          <div
+            className="mt-4 h-[150px] rounded-xl bg-cover bg-center"
+            style={{ backgroundImage: `url(${outcome.image_url})` }}
+          />
+        ) : (
+          <div className="mt-4 hidden h-[150px] rounded-xl bg-[linear-gradient(130deg,#d9ebff,#f7fcff,#c6ddff)] sm:block" />
+        )}
+        {hasScreenshots ? (
+          <button
+            type="button"
+            onClick={() => setIsViewerOpen(true)}
+            className="absolute inset-0 rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b6b66] focus-visible:ring-offset-2"
+            aria-label={`View ${outcome.title} screenshots (${screenshots.length})`}
+          />
+        ) : null}
+      </article>
+      {isViewerOpen ? (
+        <PhotoLightbox
+          title={outcome.title}
+          subtitle={outcome.subtitle}
+          images={screenshots}
+          closeLabel="Close screenshots"
+          showOriginal
+          onClose={closeViewer}
         />
-      ) : (
-        <div className="mt-4 hidden h-[150px] rounded-xl bg-[linear-gradient(130deg,#d9ebff,#f7fcff,#c6ddff)] sm:block" />
-      )}
-    </article>
+      ) : null}
+    </>
   );
 }
 
@@ -116,7 +170,7 @@ export default function StudentWorkShowcase({
         {showIntro ? (
           <>
             <div className="grid gap-8 lg:grid-cols-[1.03fr_0.97fr] lg:items-start">
-              <div className="relative">
+              <div className="relative" {...reveal()}>
                 <p className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-[#1b4d3e]">
                   <span className="h-2 w-2 rounded-full bg-[#f39c12]" />
                   Student Work Showcase
@@ -132,7 +186,7 @@ export default function StudentWorkShowcase({
                 </p>
               </div>
 
-              <div className="hidden flex-wrap gap-4 pt-8 sm:flex lg:justify-end lg:pt-9">
+              <div className="hidden flex-wrap gap-4 pt-8 sm:flex lg:justify-end lg:pt-9" {...reveal(1)}>
                 {topTags.map((t) => (
                   <TagPill key={t.label} icon={t.icon} label={t.label} />
                 ))}
@@ -142,8 +196,8 @@ export default function StudentWorkShowcase({
         ) : null}
 
         <div className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-2">
-          {outcomes.map((outcome) => (
-            <OutcomeCard key={outcome.id ?? outcome.title} outcome={outcome} />
+          {outcomes.map((outcome, index) => (
+            <OutcomeCard key={outcome.id ?? outcome.title} outcome={outcome} index={index} />
           ))}
         </div>
 

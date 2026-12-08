@@ -1,53 +1,65 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+const REVEAL_SELECTOR = "[data-reveal]";
+
 export default function MotionEffects() {
-  const pathname = usePathname();
-
   useEffect(() => {
-    if (typeof window === "undefined") {
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
-    document.documentElement.classList.add("js-motion");
+    const root = document.documentElement;
 
-    if (!("IntersectionObserver" in window)) {
-      document
-        .querySelectorAll<HTMLElement>(".hero-stage, section.section-shell > div")
-        .forEach((element) => {
-          element.classList.add("motion-reveal-visible");
-        });
-      return;
-    }
-
-    const observer = new IntersectionObserver(
+    const intersection = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const target = entry.target as HTMLElement;
-            target.classList.add("motion-reveal-visible");
-            observer.unobserve(target);
-          }
-        });
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          (entry.target as HTMLElement).dataset.revealed = "animate";
+          intersection.unobserve(entry.target);
+        }
       },
-      { threshold: 0.16, rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -10% 0px" },
     );
 
-    const revealTargets = document.querySelectorAll<HTMLElement>(
-      ".hero-stage, section.section-shell > div",
-    );
+    const track = (element: HTMLElement) => {
+      if (!element.dataset.revealed) intersection.observe(element);
+    };
 
-    revealTargets.forEach((element) => {
-      element.classList.add("motion-reveal-ready");
-      observer.observe(element);
+    // Content already on screen at load is shown as-is so it doesn't flash out and back in.
+    document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach((element) => {
+      const { top, bottom } = element.getBoundingClientRect();
+      if (top < window.innerHeight && bottom > 0) {
+        element.dataset.revealed = "instant";
+      } else {
+        track(element);
+      }
     });
 
+    // Keyed lists (category tabs, testimonial pages) mount fresh cards that also need tracking.
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        record.addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          if (node.matches(REVEAL_SELECTOR)) track(node);
+          node.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach(track);
+        });
+      }
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    root.dataset.revealReady = "";
+
     return () => {
-      observer.disconnect();
+      intersection.disconnect();
+      mutations.disconnect();
+      delete root.dataset.revealReady;
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }

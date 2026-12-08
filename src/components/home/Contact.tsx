@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { contactDetails } from "./content";
+import { reveal } from "./reveal";
 import { pageContainerClass, pageGutterClass } from "./section-layout";
 
 export default function Contact() {
@@ -9,6 +10,7 @@ export default function Contact() {
       <section className={`bg-[#fdfbf7] pb-8 pt-10 sm:pb-10 sm:pt-14 ${pageGutterClass}`}>
         <div
           className={`${pageContainerClass} grid gap-6 rounded-[20px] border border-[#ebe5db] bg-white px-5 py-7 shadow-[0_6px_22px_rgba(15,23,42,0.06)] sm:gap-8 sm:px-10 sm:py-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end`}
+          {...reveal()}
         >
           <div>
             <p className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-[#1b4d3e]">

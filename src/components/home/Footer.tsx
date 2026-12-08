@@ -119,8 +119,23 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-[var(--line)] pt-6 text-sm sm:mt-10 text-[var(--text-secondary)]">
-          © 2026 Agamya Eduventure. All rights reserved.
+        <div className="mt-8 flex flex-col gap-2 border-t border-[var(--line)] pt-6 text-sm text-[var(--text-secondary)] sm:mt-10 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Agamya Eduventure. All rights reserved.</p>
+          <p>
+            Made with{" "}
+            <span role="img" aria-label="love">
+              ❤️
+            </span>{" "}
+            by{" "}
+            <a
+              href="https://github.com/dimple-18"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--brand)] underline-offset-4 transition hover:text-[var(--brand-dark)] hover:underline"
+            >
+              Dimple
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -90,6 +90,7 @@ export async function POST() {
       badge_tone: item.badge_tone ?? "teal",
       tools: item.tools,
       image_url: item.image_url ?? null,
+      screenshots: item.screenshots ?? [],
       is_featured: item.is_featured ?? false,
       sort_order: index,
       published: true,

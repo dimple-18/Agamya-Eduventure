@@ -80,6 +80,9 @@ export type StudentOutcome = {
   badge_tone?: "teal" | "orange" | "purple" | "green";
   tools: string[];
   image_url?: string | null;
+  screenshots?: GalleryImage[] | null;
+  /** CSS object-position for the card preview (first screenshot), e.g. "center 85%". */
+  preview_position?: string | null;
   is_featured?: boolean;
   sort_order?: number;
   published?: boolean;

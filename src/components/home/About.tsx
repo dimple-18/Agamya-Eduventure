@@ -8,6 +8,7 @@ import {
   Users,
 } from "lucide-react";
 
+import { reveal } from "./reveal";
 import { pageContainerClass, pageGutterClass } from "./section-layout";
 
 const stats = [
@@ -73,7 +74,7 @@ export default function About({
     <section id="about" className={`bg-[#fdfbf7] pb-14 pt-12 sm:pb-20 sm:pt-24 ${pageGutterClass}`}>
       <div className={pageContainerClass}>
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-12">
-          <div className="max-w-[560px]">
+          <div className="max-w-[560px]" {...reveal()}>
             <p className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-[#1b4d3e]">
               <span className="h-2 w-2 rounded-full bg-[#f39c12]" />
               About Agamya
@@ -115,7 +116,10 @@ export default function About({
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-[22px] border border-[#e8e2d8] bg-[#dfe8e4] shadow-[0_18px_42px_rgba(24,36,52,0.1)]">
+          <div
+            className="relative overflow-hidden rounded-[22px] border border-[#e8e2d8] bg-[#dfe8e4] shadow-[0_18px_42px_rgba(24,36,52,0.1)]"
+            {...reveal(1)}
+          >
             <div className="relative aspect-[1.05/1] min-h-[260px] sm:min-h-[420px] md:aspect-[16/10] lg:aspect-[1.05/1] lg:min-h-[470px]">
               <Image
                 src="https://www.dahmani.net/images/news/about-us.jpg"
@@ -161,13 +165,14 @@ export default function About({
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 lg:grid-cols-4">
-          {stats.map((stat) => {
+          {stats.map((stat, index) => {
             const Icon = stat.icon;
 
             return (
               <div
                 key={stat.label}
-                className={`rounded-[22px] px-4 py-5 sm:px-7 sm:py-7 ${stat.cardBg}`}
+                className={`motion-card rounded-[22px] px-4 py-5 sm:px-7 sm:py-7 ${stat.cardBg}`}
+                {...reveal(index)}
               >
                 <span
                   className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${stat.iconBg} ${stat.iconColor}`}

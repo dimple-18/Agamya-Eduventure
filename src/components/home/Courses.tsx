@@ -21,6 +21,7 @@ import { useMemo, useState } from "react";
 import ProgramsCatalog from "./ProgramsCatalog";
 import { groupedPrograms as defaultGroupedPrograms } from "./programs-data";
 import type { ProgramGroup } from "@/lib/content/program-groups";
+import { reveal } from "./reveal";
 import { pageContainerClass, pageGutterClass } from "./section-layout";
 
 type CoursesProps = {
@@ -146,7 +147,7 @@ function ProgramsPreview({ groups }: { groups: readonly ProgramGroup[] }) {
     <section id="programs" className={`bg-[#fdfbf7] pb-14 pt-10 sm:pb-20 sm:pt-14 ${pageGutterClass}`}>
       <div className={pageContainerClass}>
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.35fr)] lg:items-start lg:gap-12">
-          <div className="max-w-[420px]">
+          <div className="max-w-[420px]" {...reveal()}>
             <p className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-[#1b4d3e]">
               <span className="h-2 w-2 rounded-full bg-[#f39c12]" />
               Programs
@@ -258,13 +259,14 @@ function ProgramsPreview({ groups }: { groups: readonly ProgramGroup[] }) {
             </div>
 
             <div className="mb-5 hidden gap-3 sm:grid sm:grid-cols-2 xl:grid-cols-4">
-              {programHighlights.map((highlight) => {
+              {programHighlights.map((highlight, index) => {
                 const Icon = highlight.icon;
 
                 return (
                   <div
                     key={highlight.label}
                     className="flex items-center gap-3 rounded-[14px] border border-[#ebe5db] bg-white px-4 py-3.5 shadow-[0_4px_16px_rgba(0,0,0,0.04)]"
+                    {...reveal(index)}
                   >
                     <span
                       className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${highlight.iconBg} ${highlight.iconColor}`}
@@ -287,14 +289,15 @@ function ProgramsPreview({ groups }: { groups: readonly ProgramGroup[] }) {
                 </p>
               ) : null}
 
-              {activePrograms.map((program) => {
+              {activePrograms.map((program, index) => {
                 const overlay = programCardOverlays[program.title];
                 const imageSrc = program.image;
 
                 return (
                   <article
                     key={`${activeCategory}-${program.title}`}
-                    className="overflow-hidden rounded-[20px] border border-[#ebe5db] bg-white shadow-[0_8px_28px_rgba(15,23,42,0.07)]"
+                    className="motion-card overflow-hidden rounded-[20px] border border-[#ebe5db] bg-white shadow-[0_8px_28px_rgba(15,23,42,0.07)]"
+                    {...reveal(index)}
                   >
                     <div className="relative h-[190px] sm:h-[205px]">
                       {imageSrc ? (
@@ -371,13 +374,14 @@ function ProgramsPreview({ groups }: { groups: readonly ProgramGroup[] }) {
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 xl:grid-cols-4">
-          {programStats.map((stat) => {
+          {programStats.map((stat, index) => {
             const Icon = stat.icon;
             const isTeal = stat.tone === "teal";
 
             return (
               <div
                 key={stat.value}
+                {...reveal(index)}
                 className="group relative overflow-hidden rounded-[22px] border border-[#ebe5db] bg-white px-4 py-5 shadow-[0_6px_20px_rgba(15,23,42,0.04)] sm:px-5 sm:py-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(15,23,42,0.08)]"
               >
                 <div

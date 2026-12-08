@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { testimonials as staticTestimonials, type Testimonial } from "./content";
+import { reveal } from "./reveal";
 
 const CARDS_PER_VIEW = 3;
 
@@ -25,9 +26,12 @@ function getInitial(name: string) {
   return name.trim().charAt(0).toUpperCase();
 }
 
-function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
+function TestimonialCard({ testimonial, index }: { testimonial: Testimonial; index: number }) {
   return (
-    <article className="flex h-full flex-col rounded-[20px] border border-[#ebe5db] bg-white p-5 shadow-[0_6px_22px_rgba(15,23,42,0.06)] sm:p-7">
+    <article
+      className="motion-card flex h-full flex-col rounded-[20px] border border-[#ebe5db] bg-white p-5 shadow-[0_6px_22px_rgba(15,23,42,0.06)] sm:p-7"
+      {...reveal(index)}
+    >
       <Quote className="h-8 w-8 text-[#1b6b66]/75" strokeWidth={1.75} aria-hidden />
       <p className="mt-4 flex-1 text-[16px] leading-[1.65] text-[#3d4f63] sm:text-[15px]">
         {testimonial.quote}
@@ -55,7 +59,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
 
 export function TestimonialSectionIntro() {
   return (
-    <div className="flex flex-col items-center text-center">
+    <div className="flex flex-col items-center text-center" {...reveal()}>
       <p className="inline-flex items-center justify-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-[#1b4d3e]">
         <span className="h-2 w-2 rounded-full bg-[#f39c12]" />
         Testimonials
@@ -92,7 +96,11 @@ export function TestimonialCards({
     <div className={className}>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {visibleTestimonials.map((testimonial, index) => (
-          <TestimonialCard key={`${testimonial.name}-${page}-${index}`} testimonial={testimonial} />
+          <TestimonialCard
+            key={`${testimonial.name}-${page}-${index}`}
+            testimonial={testimonial}
+            index={index}
+          />
         ))}
       </div>
 

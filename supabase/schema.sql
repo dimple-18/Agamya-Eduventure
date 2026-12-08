@@ -158,6 +158,10 @@ create table if not exists student_outcomes (
 
 create index if not exists student_outcomes_sort_idx on student_outcomes (sort_order, created_at);
 
+-- Project screenshots shown when an outcome card is opened:
+-- [{ "url": text, "publicId"?: text, "alt"?: text }]. Safe to re-run.
+alter table student_outcomes add column if not exists screenshots jsonb not null default '[]'::jsonb;
+
 alter table student_outcomes enable row level security;
 
 create policy "public_read_student_outcomes"

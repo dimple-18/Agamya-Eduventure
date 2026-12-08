@@ -437,6 +437,30 @@ summary::-webkit-details-marker {
   }
 }
 
+/* Scroll reveal: only active once MotionEffects marks <html data-reveal-ready>,
+   so content stays visible without JS or with reduced motion. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+}
+
+[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+/* `backwards` (not `both`) so hover transforms still apply after the entrance. */
+[data-reveal-ready] [data-reveal][data-revealed="animate"] {
+  animation: reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (min-width: 768px) {
+  [data-reveal-ready] [data-reveal][data-revealed="animate"] {
+    animation-delay: calc(min(var(--reveal-index, 0), 6) * 90ms);
+  }
+}
+
 .surface-card {
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);

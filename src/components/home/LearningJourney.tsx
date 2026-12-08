@@ -14,6 +14,7 @@ import {
 import { RadialOrbitalTimelineDemo } from "@/components/ui/radial-orbital-timeline-demo";
 import { useMediaQuery } from "@/lib/use-media-query";
 
+import { reveal } from "./reveal";
 import { pageContainerClass, pageGutterClass } from "./section-layout";
 
 const whyWorks = [
@@ -82,7 +83,7 @@ export default function LearningJourney({ compactTop = false }: LearningJourneyP
     >
       <div className={pageContainerClass}>
         <div className="grid gap-6 sm:gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
-          <div className="max-w-[680px]">
+          <div className="max-w-[680px]" {...reveal()}>
             <p className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.22em] text-[#1b4d3e]">
               <span className="h-2 w-2 rounded-full bg-[#f39c12]" />
               Learning Journey
@@ -101,7 +102,10 @@ export default function LearningJourney({ compactTop = false }: LearningJourneyP
             </p>
           </div>
 
-          <aside className="rounded-2xl border border-[#ebe5db] bg-white/85 p-4 shadow-[0_10px_28px_rgba(20,35,55,0.06)] sm:p-6">
+          <aside
+            className="rounded-2xl border border-[#ebe5db] bg-white/85 p-4 shadow-[0_10px_28px_rgba(20,35,55,0.06)] sm:p-6"
+            {...reveal(1)}
+          >
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#145f5f]">
               Why This Works
             </p>
@@ -134,10 +138,16 @@ export default function LearningJourney({ compactTop = false }: LearningJourneyP
         </div>
 
         <div className="mt-6 grid gap-5 sm:mt-10 lg:grid-cols-[0.84fr_1.16fr]">
-          <div className="hidden overflow-hidden rounded-2xl border border-[#dcd6cb] shadow-[0_10px_28px_rgba(20,35,55,0.08)] sm:block sm:min-h-[420px]">
+          <div
+            className="hidden overflow-hidden rounded-2xl border border-[#dcd6cb] shadow-[0_10px_28px_rgba(20,35,55,0.08)] sm:block sm:min-h-[420px]"
+            {...reveal()}
+          >
             {showOrbital ? <RadialOrbitalTimelineDemo /> : null}
           </div>
-          <div className="rounded-2xl border border-[#e6e0d6] bg-white/90 p-4 shadow-[0_10px_28px_rgba(20,35,55,0.06)] sm:p-5">
+          <div
+            className="rounded-2xl border border-[#e6e0d6] bg-white/90 p-4 shadow-[0_10px_28px_rgba(20,35,55,0.06)] sm:p-5"
+            {...reveal(1)}
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#106b6d]">
               Learning Steps
             </p>
@@ -147,7 +157,7 @@ export default function LearningJourney({ compactTop = false }: LearningJourneyP
                 return (
                   <article
                     key={item.step}
-                    className="rounded-xl border border-[#eee8de] bg-white p-3"
+                    className="motion-card rounded-xl border border-[#eee8de] bg-white p-3"
                   >
                     <div className="flex items-start gap-2.5">
                       <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#edf5f3] text-[#1b7272]">
